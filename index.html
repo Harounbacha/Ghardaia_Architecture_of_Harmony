@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghardaïa — The Architecture of Harmony</title>
+<meta name="description" content="Ghardaïa and the M’Zab Valley, Algeria: an architectural and urban analysis in eight themes — site, climate, morphology, housing, streets, water, social organisation and environmental adaptation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d1113'/%3E%3Cpath d='M6 27V17a10 10 0 0 1 20 0v10' fill='none' stroke='%23e4e6e1' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://commons.wikimedia.org/wiki/Special:FilePath/Ksar_Beni_Isguen_2.jpg?width=1920">
+<style>
+  :root {
+    --bg: #0d1113;
+    --ink: #e4e6e1;
+    --dim: rgba(228, 230, 225, .4);
+    --line: rgba(228, 230, 225, .3);
+    --accent: #a9c2b5;
+    --pad: clamp(14px, 1.25vw, 24px);
+    --gap: 14px;
+    --ease: cubic-bezier(.22, .9, .3, 1);
+    --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: clamp(15px, calc(11.5px + .4vw), 22px); background: var(--bg); -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--ink); font: 400 1rem/1.5 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  button, input, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .label { font-size: 1rem; font-weight: 500; letter-spacing: -.01em; }
+  .small { font-size: .875rem; line-height: 1.3; }
+  .big { font-size: 3rem; line-height: 1; letter-spacing: -.04em; }
+  .cap { position: absolute; right: 10px; bottom: 8px; font-size: .8125rem; font-weight: 500; color: rgba(228, 230, 225, .85); text-shadow: 0 1px 6px rgba(0, 0, 0, .5); }
+  .ph { position: relative; overflow: hidden; background: #161c1f; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Hero: the photo stays while the two halves of the name slide apart */
+  .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+  .stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(var(--zoom, 1.06)); }
+  .stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(13, 17, 19, .5), rgba(13, 17, 19, 0) 55%); }
+  .word { position: absolute; z-index: 1; font-size: 19vw; font-stretch: 125%; font-weight: 400; line-height: 1; letter-spacing: -.07em; white-space: nowrap; will-change: transform; }
+  .w1 { left: -.02em; top: -.12em; }
+  .w2 { right: .04em; bottom: -.17em; }
+  .hnav { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); top: 50%; display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 6px; will-change: transform; }
+  .hnav a { transition: opacity .3s; }
+  .hnav a:hover { opacity: .6; }
+  .hnav a[aria-current]::before { content: ""; display: inline-block; width: .45em; height: .45em; margin-right: .45em; border-radius: 50%; background: currentColor; vertical-align: .1em; }
+  .copy { position: absolute; z-index: 2; left: var(--pad); bottom: 14px; font-size: .75rem; }
+
+  /* Intro panel rises over the photo */
+  .intro { position: relative; z-index: 3; margin-top: 55vh; background: var(--bg); padding: 0 var(--pad) 8vh; }
+  .intro .big { border-top: 1px solid var(--line); padding-top: 1.6rem; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: 18vh; }
+  .cols .note { grid-column: 3; max-width: 32ch; margin-bottom: 1.2rem; }
+  .cols figure { grid-row: 2; aspect-ratio: 4 / 5; }
+
+  /* Selected work: a timeline down the middle */
+  .work { padding: 14vh var(--pad) 6vh; }
+  .work h2, .statement h2 { font-size: 7rem; font-weight: 400; line-height: 1; letter-spacing: -.05em; }
+  .work-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  .work-head p { max-width: 30ch; margin-bottom: .6rem; }
+  .tl { position: relative; margin-top: 6vh; padding: 14vh 0 18vh; }
+  .tl-line, .tl-prog { position: absolute; left: 50%; top: 0; width: 1px; transform: translateX(-50%); pointer-events: none; z-index: 3; }
+  .tl-line { bottom: 0; background: var(--line); }
+  .tl-prog { height: 0; background: var(--ink); }
+  .tl-prog::after { content: ""; position: absolute; left: 50%; bottom: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); transform: translateX(-50%); }
+  .item { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); }
+  .item + .item { margin-top: -5vw; }
+  .year { position: absolute; z-index: 4; left: 50%; top: -3.4rem; transform: translateX(-50%); font-size: 1.9rem; letter-spacing: -.03em; color: var(--dim); transition: color .5s; pointer-events: none; }
+  .year.past { color: var(--ink); }
+  .item figure { position: relative; grid-column: var(--c); transition: opacity .5s; }
+  .item .ph { transition: clip-path .8s var(--ease); clip-path: inset(0); }
+  .item h3 { position: absolute; z-index: 5; top: 50%; right: -24%; max-width: 15ch; font-size: 1.9rem; font-weight: 500; line-height: 1.05; letter-spacing: -.04em; text-align: right; opacity: 0; transform: translateY(-40%); transition: opacity .4s, transform .7s var(--ease); pointer-events: none; }
+  .item.l h3 { right: auto; left: -24%; text-align: left; }
+  .item h3 small { display: block; margin-top: .45em; font-size: .5em; letter-spacing: -.01em; opacity: .75; }
+  @media (hover: hover) and (min-width: 861px) {
+    .tl:has(figure:hover) figure:not(:hover) { opacity: .3; }
+    .item figure:hover .ph { clip-path: inset(5%); }
+    .item figure:hover h3 { opacity: 1; transform: translateY(-50%); }
+  }
+
+  /* Practice */
+  .practice, .duo { display: grid; grid-template-columns: 1fr 2fr; column-gap: var(--gap); padding: 12vh var(--pad); }
+  .practice .meta { grid-row: 1 / 3; }
+  .practice .meta span { display: block; }
+  .practice figure { grid-column: 2; margin-top: 2.2rem; aspect-ratio: 3 / 2; }
+  .practice .side { grid-column: 1; grid-row: 3; align-self: end; max-width: 34ch; }
+  .statement { padding: 6vh var(--pad); }
+  .statement h2 { border-top: 1px solid var(--line); padding-top: 1rem; }
+  .quote { padding: 16vh var(--pad) 6vh; }
+  .quote .big { max-width: 34ch; font-size: 2.6rem; }
+  .quote p.label { margin-top: 1.6rem; }
+
+
+  .duo { padding-top: 6vh; }
+  .duo .lead2 { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 1fr; column-gap: var(--gap); border-top: 1px solid var(--line); padding-top: 1.4rem; }
+  .duo .lead2 p:first-child { font-size: 2rem; line-height: 1.05; letter-spacing: -.03em; max-width: 30ch; }
+  .duo .lead2 p:last-child { max-width: 32ch; }
+  .duo figure { grid-column: 2; justify-self: end; width: 50%; margin-top: 10vh; aspect-ratio: 1; }
+  .wide { padding: 8vh var(--pad) 0; }
+  .wide figure { aspect-ratio: 16 / 9; }
+
+  /* Footer: the name again, filled with the hero photo */
+  .foot { display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; min-height: 100dvh; padding: 10vh var(--pad) 0; overflow: hidden; }
+  .foot .big { max-width: 24ch; }
+  .credits { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line); font-size: .8125rem; }
+  .credits nav { display: flex; gap: 2rem; }
+  .credits a:hover { opacity: .6; }
+  .giant span { display: inline-block; }
+  .giant { display: block; font-size: 17vw; font-stretch: 125%; line-height: .86; letter-spacing: -.07em; white-space: nowrap; padding: .04em 0 .06em; color: transparent; background: url("https://commons.wikimedia.org/wiki/Special:FilePath/Ksar_Gharda%C3%AFa_05.jpg?width=1280") 50% var(--gy, 50%) / cover; -webkit-background-clip: text; background-clip: text; }
+
+  /* Menu (phones, and after the hero on wide screens) */
+  .menu-btn { position: fixed; z-index: 20; top: 12px; right: var(--pad); padding: .35em .9em; border: 1px solid var(--line); border-radius: 999px; background: rgba(13, 17, 19, .7); backdrop-filter: blur(6px); font-weight: 500; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .4s; }
+  .menu-btn.on { opacity: 1; pointer-events: auto; }
+  dialog.menu { width: 100%; max-width: none; height: 100%; max-height: none; border: 0; padding: 12px var(--pad); background: var(--bg); color: var(--ink); }
+  dialog.menu::backdrop { background: var(--bg); }
+  .menu .x { display: block; margin-left: auto; padding: .35em .9em; border: 1px solid var(--line); border-radius: 999px; background: none; cursor: pointer; }
+  .menu ul { list-style: none; margin-top: 7vh; }
+  .menu li a { display: block; border-top: 1px solid var(--ink); padding: .25em 0 .35em; font-size: min(3.8rem, 6.4vh); line-height: 1; letter-spacing: -.04em; }
+  .menu li a:hover { opacity: .6; }
+
+  /* Reveal effects (only with scripts on and motion allowed) */
+  .ln, .wd { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+  .wd { display: inline-block; vertical-align: top; }
+  .ln > span, .wd > span { display: block; }
+  .anim .ln > span, .anim .wd > span { transform: translateY(105%); transition: transform 1.1s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+  .anim .in .ln > span, .anim .in .wd > span { transform: none; }
+  .anim .bl img { filter: blur(18px); transform: scale(1.08); transition: filter 1.3s ease, transform 1.6s var(--ease); }
+  .anim .bl.in img { filter: none; transform: none; }
+
+  @media (max-width: 860px) {
+    .word { font-size: 23vw; }
+    .hnav a:not([aria-current]):not(:last-child) { display: none; }
+    .menu-btn { opacity: 1; pointer-events: auto; }
+    .big { font-size: 1.9rem; }
+    .cols { grid-template-columns: 1fr; margin-top: 10vh; }
+    .cols .note { grid-column: 1; grid-row: auto; }
+    .cols figure { grid-row: auto; }
+    .work h2, .statement h2 { font-size: 3.6rem; }
+    .work-head { flex-direction: column; align-items: flex-start; }
+    .tl { padding: 4vh 0 6vh; }
+    .tl-line, .tl-prog { display: none; }
+    .item { display: block; }
+    .item + .item { margin-top: 9vh; }
+    .year { position: static; transform: none; display: block; margin-bottom: .5rem; font-size: 1.4rem; color: var(--ink); }
+    .item figure { width: 88%; }
+    .item.l figure { margin-left: auto; }
+    .item h3, .item.l h3 { position: static; max-width: none; margin-top: .7rem; font-size: 1.3rem; text-align: left; opacity: 1; transform: none; }
+    .practice, .duo { grid-template-columns: 1fr; padding: 9vh var(--pad); }
+    .practice .meta, .practice figure, .practice .side { grid-column: 1; grid-row: auto; }
+    .practice .meta { margin-bottom: 1.4rem; }
+    .practice .side { margin-top: 1.4rem; }
+    .quote .big { font-size: 1.7rem; }
+    .duo .lead2 { grid-template-columns: 1fr; row-gap: 1rem; }
+    .duo .lead2 p:first-child { font-size: 1.5rem; }
+    .duo figure { grid-column: 1; width: 70%; }
+    .menu li a { font-size: min(2.6rem, 6.4vh); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+
+  /* Eight themes */
+  .theme { display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--gap); align-items: start; padding: 0 var(--pad); }
+  .theme .tx { border-top: 1px solid var(--line); padding-top: 1rem; }
+  .theme .meta { display: flex; justify-content: space-between; gap: 1rem; color: var(--dim); }
+  .theme h2 { margin: 1.4rem 0 1rem; font-size: 3.4rem; font-weight: 400; line-height: 1; letter-spacing: -.05em; }
+  .theme .lead { max-width: 30ch; font-size: 1.45rem; line-height: 1.08; letter-spacing: -.03em; }
+  .theme .body { max-width: 46ch; margin-top: 1rem; }
+  .theme .facts { max-width: 46ch; margin-top: 1.2rem; list-style: none; }
+  .theme .facts li { border-top: 1px solid var(--line); padding: .4rem 0 .5rem; }
+  .vis { display: grid; grid-template-columns: 3fr 2fr; gap: var(--gap); height: min(58vh, 520px); }
+  .vis.one { grid-template-columns: 1fr; }
+  .vis .ph { height: 100%; }
+  .dg svg { display: block; width: 100%; height: 100%; color: var(--ink); }
+  .dg text { fill: currentColor; font: 500 14px var(--font); }
+  .dg .t2 { fill: rgba(228, 230, 225, .62); }
+  .dg .s, .dg .d { fill: none; stroke: currentColor; stroke-width: 1.3; }
+  .dg .d { stroke: rgba(228, 230, 225, .5); stroke-dasharray: 3 3; }
+  .dg .f { fill: var(--accent); }
+  .dg .w { fill: var(--accent); fill-opacity: .35; stroke: currentColor; stroke-width: 1; }
+  .dg .q { fill: var(--accent); fill-opacity: .12; }
+  .dg .a { fill: currentColor; }
+  .dg .cap { top: 8px; bottom: auto; right: auto; left: 10px; }
+  @media (max-width: 860px) {
+    .theme { grid-template-columns: 1fr; row-gap: 1rem; }
+    .theme h2 { margin: .8rem 0 .5rem; font-size: 2.3rem; }
+    .theme .lead { font-size: 1.1rem; }
+    .vis { height: 34vh; grid-template-columns: 1fr; }
+    .vis .ph + .ph { display: none; }
+  }
+
+  /* Slideshow layer: navigation and presentation only; the design above is untouched */
+  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+  .deck { position: fixed; inset: 0; touch-action: pan-y pinch-zoom; }
+  .slide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 56px 0 64px;
+    visibility: hidden; opacity: 0; pointer-events: none; transform: translate3d(var(--in, 0), 0, 0) scale(1.012);
+    transition: opacity .9s var(--ease), transform 1.2s var(--ease), visibility 0s linear 1.2s; }
+  .slide.active { visibility: visible; opacity: 1; pointer-events: auto; transform: none;
+    transition: opacity .9s var(--ease) .12s, transform 1.2s var(--ease) .05s, visibility 0s; }
+  .slide.out { visibility: visible; opacity: 0; transform: translate3d(var(--out, 0), 0, 0) scale(.985);
+    transition: opacity .7s var(--ease), transform 1.1s var(--ease), visibility 0s; }
+  .slide[data-full] { padding: 0; align-items: stretch; }
+  .fit { width: 100%; transform-origin: 50% 50%; }
+  .deck .stage { position: absolute; inset: 0; height: auto; }
+  .deck .foot { width: 100%; height: 100%; min-height: 0; }
+  .deck .intro { margin-top: 0; padding: 0 var(--pad); }
+  .deck .cols { margin-top: 6vh; }
+  .deck .work, .deck .statement, .deck .quote, .deck .wide { padding: 0 var(--pad); }
+  .deck .practice, .deck .duo { padding: 0 var(--pad); }
+  .deck .tl { margin-top: 3vh; padding: 5rem 0 2rem; }
+  .deck .quote .big, .deck .quote p.label { margin-top: 0; }
+  .deck .quote p.label { margin-top: 1.6rem; }
+
+  .tl-prog { transition: none; }
+  .slide.active .tl-prog, .slide.out .tl-prog { height: 100%; transition: height 1.8s var(--ease) .5s; }
+  .slide.active .tl .item:nth-of-type(1) .year, .slide.out .tl .item:nth-of-type(1) .year { color: var(--ink); transition-delay: .7s; }
+  .slide.active .tl .item:nth-of-type(2) .year, .slide.out .tl .item:nth-of-type(2) .year { color: var(--ink); transition-delay: 1.2s; }
+  @media (min-width: 861px) {
+    .slide.active .item h3, .slide.out .item h3 { opacity: 1; transform: translateY(-50%); }
+    .slide.active .item:nth-of-type(1) h3 { transition-delay: 1s; }
+    .slide.active .item:nth-of-type(2) h3 { transition-delay: 1.4s; }
+  }
+
+  .hud { position: fixed; z-index: 15; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; align-items: center; gap: .6rem; pointer-events: none; }
+  .hud > * { pointer-events: auto; }
+  .hbtn { padding: .35em .9em; border: 1px solid var(--line); border-radius: 999px; background: rgba(13, 17, 19, .7); backdrop-filter: blur(6px); font-weight: 500; cursor: pointer; transition: border-color .3s, opacity .3s; }
+  .hbtn:hover { border-color: var(--ink); }
+  .hbtn:disabled { opacity: .3; cursor: default; border-color: var(--line); }
+  .count { min-width: 5.5em; text-align: center; font-variant-numeric: tabular-nums; }
+  .count b { font-weight: 500; }
+  .bar { position: fixed; z-index: 16; left: 0; right: 0; bottom: 0; height: 2px; background: var(--line); pointer-events: none; }
+  .bar i { display: block; width: 0; height: 100%; background: var(--ink); transition: width .9s var(--ease); }
+
+  @media (hover: none) and (min-width: 861px) { .item h3 { opacity: 1; transform: translateY(-50%); } }
+  @media (max-width: 860px) {
+    .deck .cols { grid-template-columns: repeat(3, 1fr); margin-top: 3vh; }
+    .deck .cols .note { grid-column: 1 / -1; max-width: none; margin-bottom: .6rem; }
+    .deck .item.tall figure { width: 56%; }
+    .deck .item + .item { margin-top: 5vh; }
+    .deck .tl { margin-top: 0; padding: 1rem 0; }
+    .deck .duo .lead2 + figure, .deck .duo figure { margin-top: 3vh; }
+  }
+
+  /* Introduction: three opening slides placed before the original hero (existing rules untouched) */
+  .s-open .op { position: absolute; inset: 0; overflow: hidden; }
+  .op-par { position: absolute; inset: -3%; transform: translate3d(var(--px, 0), var(--py, 0), 0); transition: transform .8s var(--ease); }
+  .op-par img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); }
+  .anim .op-par img { transform: scale(1.14); transition: transform 9s var(--ease); }
+  .anim .slide.active .op-par img { transform: scale(1.04); }
+  .op-shade { position: absolute; inset: 0; background: rgba(13, 17, 19, .55); }
+  .op-loc { position: absolute; z-index: 2; left: var(--pad); top: 14px; }
+  .op-map { position: absolute; z-index: 2; right: var(--pad); top: 60px; width: clamp(5.5rem, 11vw, 10rem); color: var(--ink); }
+  .op-map svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .op-map .o { fill: none; stroke: rgba(228, 230, 225, .75); stroke-width: 1; stroke-linejoin: round; }
+  .anim .op-map .o { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .anim .slide.active .op-map .o { stroke-dashoffset: 0; transition: stroke-dashoffset 2.6s var(--ease) .5s; }
+  .op-map .pt { fill: var(--accent); }
+  .op-map .ring { fill: none; stroke: var(--accent); stroke-width: 1; transform-box: fill-box; transform-origin: center; opacity: 0; }
+  .slide.active .op-map .ring { animation: ping 2.8s ease-out 1.6s infinite; }
+  @keyframes ping { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(5); opacity: 0; } }
+  .op-map .tag { position: absolute; left: 66%; top: 17%; font-size: .8125rem; line-height: 1.2; font-weight: 500; text-shadow: 0 1px 6px rgba(0, 0, 0, .5); }
+  .op-map .tag i { display: block; font-style: normal; color: rgba(228, 230, 225, .7); }
+  .anim .op-fade { opacity: 0; transition: opacity 1.4s ease 1.7s; }
+  .anim .slide.active .op-fade { opacity: 1; }
+  .op-text { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: 64px; }
+  .op-name { margin-left: -.02em; font-size: 18vw; font-stretch: 125%; font-weight: 400; line-height: .9; letter-spacing: -.07em; white-space: nowrap; }
+  .op-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: 1.4rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  .op-sub { grid-column: 1 / 3; max-width: 14ch; }
+  .op-poem { grid-column: 3; grid-row: 1 / 3; max-width: 36ch; text-shadow: 0 1px 8px rgba(0, 0, 0, .45); }
+  .anim .op-poem .ln > span { transition-duration: 1.3s; transition-delay: calc(var(--i, 0) * 170ms); }
+  .op-more { grid-column: 1; grid-row: 2; align-self: end; justify-self: start; }
+  .op-more span { display: inline-block; }
+  .slide.active .op-more span { animation: nudge 2.4s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateY(4px); } }
+
+  .ed { padding: 0 var(--pad); }
+  .ed-row { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: start; border-top: 1px solid var(--line); padding: 1rem 0 2.4vh; }
+  .ed-row + .ed-row { margin-top: 1.4vh; }
+  .ed-no { grid-column: 1; color: var(--dim); }
+  .ed-row h2 { grid-column: 2 / 7; font-size: 4.6rem; font-weight: 400; line-height: .95; letter-spacing: -.05em; }
+  .ed-row p.st { grid-column: 7 / 10; max-width: 24ch; font-size: 1.45rem; line-height: 1.08; letter-spacing: -.03em; }
+  .ed-row figure { grid-column: 10 / 13; aspect-ratio: 2 / 1; }
+
+  .tm { padding: 0 var(--pad); }
+  .tm .big { max-width: 20ch; margin-bottom: 5vh; }
+  .tm ul { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: var(--gap); }
+  .tm li a { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--ink); padding: .25em 0 .35em; font-size: min(3.8rem, 7vh); line-height: 1; letter-spacing: -.04em; transition: opacity .3s; }
+  .tm li a:hover { opacity: .6; }
+  .tm small { font-size: 1rem; font-weight: 500; letter-spacing: -.01em; color: var(--dim); }
+
+  @media (max-width: 860px) {
+    .op-name { font-size: 19vw; }
+    .op-map { top: 52px; }
+    .op-row { grid-template-columns: 1fr; row-gap: .9rem; margin-top: 1rem; }
+    .op-sub, .op-poem, .op-more { grid-column: 1; grid-row: auto; }
+    .op-poem { font-size: .875rem; line-height: 1.35; }
+    .ed-row { grid-template-columns: 1fr 32%; padding: .8rem 0 1.6vh; }
+    .ed-no, .ed-row h2, .ed-row p.st { grid-column: 1; }
+    .ed-row h2 { font-size: 2.3rem; margin: .3rem 0 .4rem; }
+    .ed-row p.st { font-size: 1.05rem; }
+    .ed-row figure { grid-column: 2; grid-row: 1 / 4; aspect-ratio: 3 / 4; }
+    .tm ul { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
+    .tm li a { font-size: 1.9rem; }
+    .tm .big { margin-bottom: 3vh; }
+  }
+
+  /* Project page (cover slide) */
+  .pj { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: end; padding: 0 var(--pad); }
+  .pj-title { grid-column: 1 / 8; font-size: 6rem; font-weight: 400; line-height: .95; letter-spacing: -.05em; }
+  .pj-side { grid-column: 9 / 13; }
+  .pj-side > p { border-top: 1px solid var(--line); padding-top: .6rem; color: var(--dim); }
+  .pj dl { margin-top: .6rem; }
+  .pj dl div { display: grid; grid-template-columns: 1fr 2fr; column-gap: var(--gap); border-top: 1px solid var(--line); padding: .45rem 0 .55rem; }
+  .pj dt { color: var(--dim); }
+  .pj-go { display: inline-block; margin-top: 1.4rem; transition: opacity .3s; }
+  .pj-go:hover { opacity: .6; }
+  @media (max-width: 860px) {
+    .pj { grid-template-columns: 1fr; row-gap: 2rem; }
+    .pj-title, .pj-side { grid-column: 1; }
+    .pj-title { font-size: 2.9rem; }
+  }
+</style>
+</head>
+<body>
+<button class="menu-btn" type="button" data-menu-open aria-haspopup="dialog">Menu</button>
+<dialog class="menu" id="menu" aria-label="Menu">
+  <button class="x" type="button" data-menu-close>Close</button>
+  <ul>
+    <li><a href="#top">Index</a></li>
+    <li><a href="#site">Site</a></li>
+    <li><a href="#climat">Climat</a></li>
+    <li><a href="#morphologie">Morphologie</a></li>
+    <li><a href="#habitat">Habitat</a></li>
+    <li><a href="#voirie">Voirie</a></li>
+    <li><a href="#eau">Eau</a></li>
+    <li><a href="#social">Social</a></li>
+    <li><a href="#adaptation">Adaptation</a></li>
+  </ul>
+</dialog>
+
+<div class="hud" role="group" aria-label="Slide navigation">
+  <button class="hbtn" type="button" data-prev aria-label="Previous slide" aria-keyshortcuts="ArrowLeft"><span aria-hidden="true">←</span> Prev</button>
+  <p class="count label" aria-hidden="true"><b data-cur>01</b> / <span data-total>13</span></p>
+  <button class="hbtn" type="button" data-next aria-label="Next slide" aria-keyshortcuts="ArrowRight">Next <span aria-hidden="true">→</span></button>
+</div>
+<div class="bar" aria-hidden="true"><i data-bar></i></div>
+<p class="sr" role="status" aria-live="polite" data-live></p>
+<noscript><style>.deck{position:static}.slide{position:relative;visibility:visible;opacity:1;transform:none;min-height:100vh}html,body{overflow:auto}.hud,.bar{display:none}</style></noscript>
+
+<main class="deck" id="deck">
+<section class="slide s-project" data-slide id="project" aria-label="Project page: Ghardaïa, the Architecture of Harmony">
+  <div class="fit"><div class="pj">
+    <h1 class="pj-title rv" data-words>Ghardaïa, the Architecture of Harmony</h1>
+    <div class="pj-side rv">
+      <p class="label">University project</p>
+      <dl class="small">
+        <div><dt>Student</dt><dd>AMIN KHIDER</dd></div>
+        <div><dt>Student</dt><dd>[Your name]</dd></div>
+        <div><dt>Supervisor</dt><dd>[Supervisor’s name]</dd></div>
+        <div><dt>Course</dt><dd>urbanism</dd></div>
+        <div><dt>University</dt><dd>Université Batna 1</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+      <a class="pj-go label" href="#intro">Begin the visit</a>
+    </div>
+  </div></div>
+</section>
+<section class="slide s-open" data-slide id="intro" data-full aria-label="Introduction — Ghardaïa, the Architecture of Harmony">
+  <div class="op">
+    <div class="op-par" data-par><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Panoramic_view_of_Ksar_Gharda%C3%AFa,_Algeria_2006.jpg?width=1920" width="1200" height="800" alt="Panoramic view of the ksar of Ghardaïa beside the dry bed of the Oued M’Zab" fetchpriority="high"></div>
+    <div class="op-shade"></div>
+    <p class="op-loc label op-fade">M’ZAB VALLEY — ALGERIA</p>
+    <figure class="op-map op-fade" role="img" aria-label="Abstract map of Algeria locating Ghardaïa in the north of the country">
+      <svg viewBox="0 0 180 180" aria-hidden="true"><path class="o" pathLength="1" d="M59.3 19.8L74.8 10.9 100.6 3 117.8 3 148.8 2 145.3 15.8 146.2 25.7 156.5 45.5 156.5 68.3 160 70.3 156.5 105 173.8 125.7 178 134.6 143.6 151.5 111.3 177.8 102.3 179.3 85 159.5 33.5 119.9 0 93.1 0 83.2 23.2 75.2 43 61.4 60 50.5 64.4 43.6z"/><circle class="ring" cx="106.4" cy="45.6" r="3"/><circle class="pt" cx="106.4" cy="45.6" r="3"/></svg>
+      <figcaption class="tag">Ghardaïa<i>32°29′N, 3°40′E</i></figcaption>
+    </figure>
+    <div class="op-text">
+      <h1 class="op-name rv" data-words lang="fr">Ghardaïa</h1>
+      <div class="op-row">
+        <p class="op-sub big rv" data-words>The Architecture of Harmony</p>
+        <p class="op-poem rv" data-lines>Where the desert meets human ingenuity, an entire civilization emerges from the landscape. In the M’Zab Valley, architecture is more than shelter: it is a carefully balanced relationship between nature, community, and time.</p>
+        <a class="op-more label op-fade" href="#valley">DISCOVER THE VALLEY <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide s-ed" data-slide id="valley" aria-label="Three statements: a place, a civilization, an architecture">
+  <div class="fit"><div class="ed">
+    <div class="ed-row"><p class="ed-no label">01</p><h2 class="rv" data-words>A place</h2><p class="st rv" data-lines>An oasis settlement shaped by the geography and harsh climate of the Sahara.</p><figure class="ph bl rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/El-Atteuf_Ghardaia_Algeria.jpg?width=1024" width="1200" height="800" alt="The ksar of El Atteuf on its rocky spur" loading="lazy"><figcaption class="cap">Ksar of El Atteuf. Wikimedia Commons</figcaption></figure></div>
+    <div class="ed-row"><p class="ed-no label">02</p><h2 class="rv" data-words>A civilization</h2><p class="st rv" data-lines>A society whose traditions, collective organization, and values shaped its built environment.</p><figure class="ph bl rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/20161130_110407The_Old_Souk.jpg?width=1024" width="1200" height="800" alt="The old souk of Ghardaïa" loading="lazy"><figcaption class="cap">The old souk. Wikimedia Commons</figcaption></figure></div>
+    <div class="ed-row"><p class="ed-no label">03</p><h2 class="rv" data-words>An architecture</h2><p class="st rv" data-lines>A remarkable urban system designed around climate, available resources, water management, and community life.</p><figure class="ph bl rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ghardaia_rue.jpg?width=1024" width="800" height="1200" alt="A narrow street in the ksar of Ghardaïa" loading="lazy"><figcaption class="cap">Lane, ksar of Ghardaïa. Wikimedia Commons</figcaption></figure></div>
+  </div></div>
+</section>
+<section class="slide s-tm" data-slide id="themes" aria-label="Eight themes to explore">
+  <div class="fit"><div class="tm">
+    <p class="big rv" data-lines>Eight themes follow the valley from its site to how it adapts.</p>
+    <ul>
+      <li class="rv" style="--i:0"><a href="#site"><span class="ln"><span>Site</span></span><small>01</small></a></li>
+      <li class="rv" style="--i:1"><a href="#climat"><span class="ln"><span>Climat</span></span><small>02</small></a></li>
+      <li class="rv" style="--i:2"><a href="#morphologie"><span class="ln"><span>Morphologie</span></span><small>03</small></a></li>
+      <li class="rv" style="--i:3"><a href="#habitat"><span class="ln"><span>Habitat</span></span><small>04</small></a></li>
+      <li class="rv" style="--i:4"><a href="#voirie"><span class="ln"><span>Voirie</span></span><small>05</small></a></li>
+      <li class="rv" style="--i:5"><a href="#eau"><span class="ln"><span>Eau</span></span><small>06</small></a></li>
+      <li class="rv" style="--i:6"><a href="#social"><span class="ln"><span>Social</span></span><small>07</small></a></li>
+      <li class="rv" style="--i:7"><a href="#adaptation"><span class="ln"><span>Adaptation</span></span><small>08</small></a></li>
+    </ul>
+  </div></div>
+</section>
+<section class="slide s-hero" data-slide id="top" data-full aria-label="Ghardaïa — The Architecture of Harmony">
+    <div class="stage">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ksar_Beni_Isguen_2.jpg?width=1920" width="1536" height="1024" alt="Panoramic view of the M’Zab Valley with the ksour of Beni Isguen, Melika and Ghardaïa" fetchpriority="high">
+      <p class="word w1" aria-hidden="true" data-w1>Ghardaïa</p>
+      <p class="word w2" aria-hidden="true" data-w2>M’Zab</p>
+      <h1 class="sr">Ghardaïa — The Architecture of Harmony</h1>
+      <nav class="hnav label" aria-label="Sections" data-hnav>
+        <a href="#top" aria-current="page">Index</a>
+        <a href="#site">SITE</a>
+        <a href="#climat">CLIMAT</a>
+        <a href="#morphologie">MORPHOLOGIE</a>
+        <a href="#habitat">HABITAT</a>
+        <a href="#voirie">VOIRIE</a>
+        <a href="#eau">EAU</a>
+        <a href="#social">SOCIAL</a>
+        <a href="#adaptation">ADAPTATION</a>
+      </nav>
+      <p class="copy">© 2026 · Photo: Wikimedia Commons</p>
+    </div>
+</section>
+<section class="slide s-intro" data-slide aria-label="Introduction">
+  <div class="fit">
+    <div class="intro">
+      <p class="big rv" data-lines>Ghardaïa is a historic city of the M’Zab Valley, in the northern Sahara of Algeria. It is one of five fortified ksour founded between 1012 and 1350 by the Ibadi Mozabites, where white, pink and red houses climb a rocky hill around a single mosque. This compact, harmonious urban form still shapes daily life.</p>
+      <div class="cols">
+        <p class="note small rv" data-lines>Ghardaïa lies about 600 km south of Algiers (32°29′N, 3°40′E) at 572 m, on a limestone plateau cut by the Oued M’Zab. The climate is hot desert (BWh): July highs average 40 °C, rainfall is about 75 mm a year, and the river is usually dry.</p>
+        <figure class="ph bl rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ksar_Gharda%C3%AFa_05.jpg?width=1280" width="800" height="1200" alt="The ksar of Ghardaïa in the M’Zab Valley" loading="lazy"><figcaption class="cap">Ksar of Ghardaïa. Wikimedia Commons</figcaption></figure>
+        <figure class="ph bl rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/El_Atteuf_rue.jpg?width=1024" width="800" height="1200" alt="A street in the ksar of El Atteuf" loading="lazy"><figcaption class="cap">Street, ksar of El Atteuf. Wikimedia Commons</figcaption></figure>
+        <figure class="ph bl rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Barber_shop_in_El_Atteuf.jpg?width=1024" width="800" height="1200" alt="A barber shop in El Atteuf" loading="lazy"><figcaption class="cap">Barber shop, El Atteuf. Wikimedia Commons</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide s-theme" data-slide id="site" aria-label="01 Site — Geographical context">
+  <div class="fit"><div class="theme">
+    <div class="tx">
+      <p class="meta label"><span>01 / 08</span><span>Geographical context</span></p>
+      <h2 class="rv" data-words lang="fr">Site</h2>
+      <p class="lead rv" data-lines>Five ksour stand on rocky spurs above a dry river, in a limestone plateau cut into a net of ravines.</p>
+      <p class="body small rv" data-lines>The M’Zab lies in the northern Sahara, about 600 km south of Algiers. Its limestone plateau is cut by so many ravines that it is called the chebka, the “net”. The Oued M’Zab and its tributaries drain it. Each ksar crowns a rocky spur above the oued, while its palm grove spreads across the valley floor. Founded between 1012 and 1350 by Ibadi Mozabites, the five ksour follow the oued from Ghardaïa to El Atteuf.</p>
+      <ul class="facts small rv"><li>32°29′N 3°40′E · 572 m · UNESCO ref. 188, 665 ha, inscribed 1982</li><li>Three constants in all five settlements: ksar, cemetery, palm grove with summer houses</li><li>Surface water is rare: floods are the only recharge of the groundwater (see Eau)</li></ul>
+    </div>
+    <div class="vis"><figure class="ph bl rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/El-Atteuf_Ghardaia_Algeria.jpg?width=1280" width="1200" height="800" alt="The ksar of El Atteuf on its rocky spur" loading="lazy"><figcaption class="cap">Ksar of El Atteuf. Wikimedia Commons</figcaption></figure><figure class="ph bl rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/M%E2%80%99zab_Valley,_Algeria.jpg?width=1024" width="800" height="1200" alt="Satellite image of the M’Zab Valley and its palm groves" loading="lazy"><figcaption class="cap">Satellite view. NASA ASTER, 9 Feb 2011</figcaption></figure></div>
+  </div></div>
+</section>
+<section class="slide s-theme" data-slide id="climat" aria-label="02 Climat — Hot desert climate">
+  <div class="fit"><div class="theme">
+    <div class="tx">
+      <p class="meta label"><span>02 / 08</span><span>Hot desert climate</span></p>
+      <h2 class="rv" data-words lang="fr">Climat</h2>
+      <p class="lead rv" data-lines>Sun, drought, wind and sudden floods set the brief; the ksar is the answer.</p>
+      <p class="body small rv" data-lines>Ghardaïa has a hot desert climate (BWh). Summers run at 40–45 °C and the record is 47 °C (July 2005), while winter nights are cool, so the day–night swing is wide under clear skies and strong sun. Rain, about 75 mm a year, is irregular and falls in violent storms. Spring winds, mostly from the north-northeast, carry sand. Each condition has a built response: massed plans, shaded lanes, heavy walls and a summer move to the palm grove.</p>
+      <ul class="facts small rv"><li>Hot desert (BWh) · about 75 mm of rain a year · record 47 °C, July 2005</li><li>Spring winds up to about 15 m/s, mainly from the north-northeast, with blown sand</li></ul>
+    </div>
+    <div class="vis one"><figure class="ph dg rv"><svg viewBox="0 0 640 360" role="img" aria-label="Diagram pairing four climatic conditions with the building response to each"><defs><marker id="m1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8z" fill="currentColor"/></marker></defs><text class="t2" x="14" y="44">Condition</text><text class="t2" x="376" y="44">Built response</text><rect class="s" x="14" y="58" width="250" height="60"/><text x="28" y="84">Summer sun</text><text class="t2" x="28" y="104">40–45 °C, record 47 °C</text><path class="s" d="M264 88H370" marker-end="url(#m1)"/><rect class="s" x="376" y="58" width="250" height="60"/><text x="390" y="84">Thick walls, few openings</text><text class="t2" x="390" y="104">Flat roofs, shaded terraces</text><rect class="s" x="14" y="132" width="250" height="60"/><text x="28" y="158">Day–night swing</text><text class="t2" x="28" y="178">Clear skies, dry air</text><path class="s" d="M264 162H370" marker-end="url(#m1)"/><rect class="s" x="376" y="132" width="250" height="60"/><text x="390" y="158">Heavy stone-and-clay mass</text><text class="t2" x="390" y="178">Slows heat; cools at night</text><rect class="s" x="14" y="206" width="250" height="60"/><text x="28" y="232">Wind and blown sand</text><text class="t2" x="28" y="252">Mostly north-northeast</text><path class="s" d="M264 236H370" marker-end="url(#m1)"/><rect class="s" x="376" y="206" width="250" height="60"/><text x="390" y="232">Compact plan, winding lanes</text><text class="t2" x="390" y="252">Blank façades, shaded alleys</text><rect class="s" x="14" y="280" width="250" height="60"/><text x="28" y="306">Rare violent storms</text><text class="t2" x="28" y="326">About 75 mm of rain a year</text><path class="s" d="M264 310H370" marker-end="url(#m1)"/><rect class="s" x="376" y="280" width="250" height="60"/><text x="390" y="306">Ksar on a rocky spur</text><text class="t2" x="390" y="326">Dams and wells in the oued</text></svg><figcaption class="cap">Diagram. Data: Ghardaïa weather station, WMO TECO-2010</figcaption></figure></div>
+  </div></div>
+</section>
+<section class="slide s-theme" data-slide id="morphologie" aria-label="03 Morphologie — Urban morphology">
+  <div class="fit"><div class="theme">
+    <div class="tx">
+      <p class="meta label"><span>03 / 08</span><span>Urban morphology</span></p>
+      <h2 class="rv" data-words lang="fr">Morphologie</h2>
+      <p class="lead rv" data-lines>A dense citadel on a spur: houses ring a single mosque, and the market waits at the gate.</p>
+      <p class="body small rv" data-lines>Every ksar is built on a rocky spur and crowned by a mosque whose pyramidal minaret doubles as a watchtower. Houses rise in concentric rings below it, following the contours, inside a wall. Unlike the classic Islamic city, the souk lies far from the mosque, beside the gates, to control access. Outside lie the cemetery and the palm grove. Growth took the form of new ksour; today the new town spreads around them.</p>
+      <ul class="facts small rv"><li>Ksar Beni Isguen 14.52 ha · Ksar Ghardaïa 22.84 ha</li><li>Palm groves: Ghardaïa 281.45 ha · Beni Isguen 180.61 ha · El Atteuf 122.36 ha</li><li>Order from the centre out: mosque, houses, wall and gate, market, cemetery, palm grove</li></ul>
+    </div>
+    <div class="vis"><figure class="ph bl rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ksar_de_Beni_Isguen.jpg?width=1280" width="1672" height="941" alt="The ksar of Beni Isguen" loading="lazy"><figcaption class="cap">Ksar of Beni Isguen. Photo: Bernard Gagnon, Wikimedia Commons</figcaption></figure><figure class="ph dg rv"><svg viewBox="0 0 400 380" role="img" aria-label="Schematic plan of a ksar: mosque at the centre, rings of houses, wall and gate, market square, cemetery and palm grove"><defs><marker id="m0" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8z" fill="currentColor"/></marker></defs><circle class="d" cx="120" cy="175" r="74"/><circle class="d" cx="120" cy="175" r="52"/><circle class="d" cx="120" cy="175" r="30"/><path class="s" style="stroke-width:3" d="M140.8 272.8A100 100 0 1 0 99.2 272.8"/><rect class="f" x="111" y="166" width="18" height="18"/><path class="f" d="M120 145l-5 21h10z"/><path class="s" d="M120 275V283"/><rect class="s" x="90" y="283" width="60" height="30"/><rect class="d" x="12" y="296" width="70" height="46"/><circle class="f" cx="190" cy="300" r="7"/><circle class="f" cx="190" cy="326" r="7"/><circle class="f" cx="190" cy="352" r="7"/><circle class="f" cx="220" cy="300" r="7"/><circle class="f" cx="220" cy="326" r="7"/><circle class="f" cx="220" cy="352" r="7"/><circle class="f" cx="250" cy="300" r="7"/><circle class="f" cx="250" cy="326" r="7"/><circle class="f" cx="250" cy="352" r="7"/><circle class="f" cx="280" cy="300" r="7"/><circle class="f" cx="280" cy="326" r="7"/><circle class="f" cx="280" cy="352" r="7"/><circle class="f" cx="310" cy="300" r="7"/><circle class="f" cx="310" cy="326" r="7"/><circle class="f" cx="310" cy="352" r="7"/><text x="134" y="179">1</text><text x="117" y="134">2</text><text x="228" y="179">3</text><text x="117" y="303">4</text><text x="43" y="323">5</text><text x="168" y="330">6</text><text x="240" y="78">1  Mosque, minaret</text><text x="240" y="100">2  Houses in rings</text><text x="240" y="122">3  Wall and gate</text><text x="240" y="144">4  Market square</text><text x="240" y="166">5  Cemetery</text><text x="240" y="188">6  Palm grove</text></svg><figcaption class="cap">Schematic plan, not to scale</figcaption></figure></div>
+  </div></div>
+</section>
+<section class="slide s-theme" data-slide id="habitat" aria-label="04 Habitat — Traditional housing">
+  <div class="fit"><div class="theme">
+    <div class="tx">
+      <p class="meta label"><span>04 / 08</span><span>Traditional housing</span></p>
+      <h2 class="rv" data-words lang="fr">Habitat</h2>
+      <p class="lead rv" data-lines>The house turns inward: a thick shell, a skylit centre and a terrace for summer nights.</p>
+      <p class="body small rv" data-lines>Houses of two storeys gather rooms around a central space lit from above, with a courtyard and a terrace. Plain façades with few openings protect privacy and reduce heat gain. Walls are thick local stone, clay and gypsum; roofs are flat, carried on palm trunks. In summer, families often move to a wider house in the palm grove, shaded by the palms.</p>
+      <ul class="facts small rv"><li>Materials: local stone, clay, gypsum and palm trunks</li><li>The roof terrace serves as summer living space</li><li>Summer house in the palm grove: Dar el Ghaba</li></ul>
+    </div>
+    <div class="vis"><figure class="ph dg rv"><svg viewBox="0 0 640 380" role="img" aria-label="Schematic section of a house: thick walls, central space lit from above, terrace on a flat roof"><defs><marker id="m3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8z" fill="currentColor"/></marker></defs><circle class="f" cx="70" cy="56" r="10"/><path class="d" d="M84 64L128 108M90 52L150 92M78 72L110 112"/><path class="s" d="M20 330H620"/><rect class="w" x="130" y="120" width="36" height="210"/><rect class="w" x="474" y="120" width="36" height="210"/><rect class="w" x="130" y="120" width="140" height="14"/><rect class="w" x="370" y="120" width="140" height="14"/><rect class="w" x="130" y="106" width="36" height="14"/><rect class="w" x="474" y="106" width="36" height="14"/><rect class="w" x="166" y="226" width="104" height="10"/><rect class="w" x="370" y="226" width="104" height="10"/><rect class="d" x="270" y="134" width="100" height="196"/><path class="s" d="M295 196V150M345 150V196" marker-end="url(#m3)"/><text class="" x="320" y="92" text-anchor="middle">Terrace: summer living space</text><text class="" x="320" y="224" text-anchor="middle">Central space</text><text class="" x="320" y="242" text-anchor="middle">lit from above</text><text class="" x="10" y="200" text-anchor="start">Thick walls,</text><text class="" x="10" y="218" text-anchor="start">few openings</text><text class="" x="524" y="130" text-anchor="start">Flat roof on</text><text class="" x="524" y="148" text-anchor="start">palm trunks</text><text class="t2" x="218" y="190" text-anchor="middle">Upper floor</text><text class="t2" x="218" y="290" text-anchor="middle">Ground floor</text><text class="t2" x="422" y="190" text-anchor="middle">Upper floor</text><text class="t2" x="422" y="290" text-anchor="middle">Ground floor</text><path class="d" d="M96 209H130"/></svg><figcaption class="cap">Schematic section, not a survey drawing</figcaption></figure><figure class="ph bl rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Door_knocker_in_Ksar_Tafilelt_01.jpg?width=1280" width="1200" height="800" alt="Door knocker in Ksar Tafilelt" loading="lazy"><figcaption class="cap">Door detail, Ksar Tafilelt. Wikimedia Commons</figcaption></figure></div>
+  </div></div>
+</section>
+<section class="slide s-theme" data-slide id="voirie" aria-label="05 Voirie — Streets and circulation">
+  <div class="fit"><div class="theme">
+    <div class="tx">
+      <p class="meta label"><span>05 / 08</span><span>Streets and circulation</span></p>
+      <h2 class="rv" data-words lang="fr">Voirie</h2>
+      <p class="lead rv" data-lines>Lanes just wide enough for a loaded donkey: shaded, winding and pedestrian.</p>
+      <p class="body small rv" data-lines>The network is a hierarchy: from the gate and market square, main lanes climb toward the mosque and branch into narrower alleys and dead ends serving a few doors. Bends and tall walls keep the lanes in shade and break the wind and sand. A lane is semi-public, a gradual step from collective to private life. Today vehicles stop at the perimeter, so access for services and for people with reduced mobility is the main challenge.</p>
+      <ul class="facts small rv"><li>Paths are very narrow, suited to donkeys and pedestrians</li><li>Gate, market square, main lane, mosque; side alleys end at house doors</li><li>In the palm groves, paths double as irrigation channels when the oued flows</li></ul>
+    </div>
+    <div class="vis"><figure class="ph dg rv"><svg viewBox="0 0 400 380" role="img" aria-label="Schematic of street hierarchy from the gate and market square to the mosque, with side lanes and alleys"><defs><marker id="m0" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8z" fill="currentColor"/></marker></defs><path class="s" style="stroke-width:5" d="M130 296C130 250 160 236 150 196S125 150 135 100"/><path class="s" style="stroke-width:3" d="M150 215C190 205 225 190 232 150M140 260C100 250 72 232 62 200M138 140C108 130 86 112 78 92"/><path class="s" d="M200 200L214 232M222 172L254 184M98 248L78 270M72 218L40 226M110 126L92 150M232 150L256 120"/><rect class="f" x="121" y="70" width="28" height="28"/><rect class="s" x="95" y="296" width="70" height="34"/><path class="s" d="M130 330V352"/><text x="130" y="372" text-anchor="middle">Gate</text><path class="s" style="stroke-width:5" d="M270 82H292"/><text x="300" y="87">Main lane</text><path class="s" style="stroke-width:3" d="M270 106H292"/><text x="300" y="111">Side lane</text><path class="s" style="stroke-width:1.2" d="M270 130H292"/><text x="300" y="135">Alley, dead end</text><rect class="f" x="270" y="150" width="14" height="14"/><text x="300" y="162">Mosque</text><rect class="s" x="270" y="176" width="14" height="14"/><text x="300" y="188">Market square</text></svg><figcaption class="cap">Schematic circulation diagram, not to scale</figcaption></figure><figure class="ph bl rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ghardaia_rue.jpg?width=1024" width="800" height="1200" alt="A narrow street in the ksar of Ghardaïa" loading="lazy"><figcaption class="cap">Lane, ksar of Ghardaïa. Wikimedia Commons</figcaption></figure></div>
+  </div></div>
+</section>
+<section class="slide s-theme" data-slide id="eau" aria-label="06 Gestion de l’eau — Water management">
+  <div class="fit"><div class="theme">
+    <div class="tx">
+      <p class="meta label"><span>06 / 08</span><span>Water management</span></p>
+      <h2 class="rv" data-words lang="fr">Gestion de l’eau</h2>
+      <p class="lead rv" data-lines>With no permanent river and aquifers that barely refill, floods became the only recharge, and the Mozabites built a system to catch them.</p>
+      <p class="body small rv" data-lines>Masonry dams (ahbas) across the oued and its tributaries break each flood, hold it so it soaks into the ground, and direct part of it to the palm groves. The recharged water table is tapped by wells, drawn by animal traction, and shared through seguias (earthen channels). At the grove, a comb-shaped divider (kesria) splits the flow in proportion to each garden’s share, set by a sworn expert.</p>
+      <ul class="facts small rv"><li>Beni Isguen dam: over 400 m long, 13th–16th century; standing stones gauge flood height and a marker triggers evacuation alerts</li><li>About 3,000 wells; a goatskin of 30–50 litres is hauled up by a donkey walking down a slope</li><li>Foggaras, where found, are flood-fed and intermittent, unlike the continuous foggaras of other Saharan oases</li></ul>
+    </div>
+    <div class="vis"><figure class="ph dg rv"><svg viewBox="0 0 680 390" role="img" aria-label="Schematic section of the M’Zab flood-and-well system: dam, infiltration, water table, well, comb divider, seguias and palm gardens"><defs><marker id="m2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8z" fill="currentColor"/></marker></defs><path class="s" d="M0 190H40L52 214H198M214 214H220V190H680"/><rect class="w" x="198" y="176" width="16" height="38"/><rect class="w" x="52" y="196" width="146" height="18"/><rect class="q" x="0" y="268" width="680" height="62"/><path class="d" d="M0 268H680"/><path class="s" d="M90 220V262" marker-end="url(#m2)"/><path class="s" d="M130 220V262" marker-end="url(#m2)"/><path class="s" d="M170 220V262" marker-end="url(#m2)"/><path class="s" d="M324 190V300M336 190V300"/><rect class="w" x="312" y="180" width="36" height="10"/><path class="s" d="M214 186C250 168 380 168 434 185" marker-end="url(#m2)"/><path class="s" d="M348 188H432" marker-end="url(#m2)"/><rect class="a" x="436" y="184" width="96" height="6"/><path class="s" style="stroke-width:2" d="M446 190V204M446 204V232"/><circle class="f" cx="446" cy="242" r="9"/><path class="s" d="M446 251V266"/><path class="s" style="stroke-width:2" d="M470 190V204M470 204V232"/><circle class="f" cx="470" cy="242" r="9"/><path class="s" d="M470 251V266"/><path class="s" style="stroke-width:2" d="M494 190V204M494 204V232"/><circle class="f" cx="494" cy="242" r="9"/><path class="s" d="M494 251V266"/><path class="s" style="stroke-width:2" d="M518 190V204M518 204V232"/><circle class="f" cx="518" cy="242" r="9"/><path class="s" d="M518 251V266"/><text x="60" y="176" text-anchor="start">Flood</text><text x="206" y="160" text-anchor="middle">Dam (ahbas)</text><text x="190" y="248" text-anchor="start">Infiltration</text><text x="20" y="304" text-anchor="start">Water table</text><text x="330" y="156" text-anchor="middle">Well (tirest), animal-drawn</text><text x="484" y="170" text-anchor="middle">Kesria (comb divider)</text><text x="544" y="246" text-anchor="start">Seguias → gardens</text><text class="t2" x="20" y="358">1 Dams slow the flood and spread it so it soaks in.</text><text class="t2" x="20" y="378">2 Wells draw the stored water; 3 seguias share it, garden by garden.</text></svg><figcaption class="cap">Schematic section, not to scale. After Kasmi (2024)</figcaption></figure><figure class="ph bl rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Panoramic_view_of_Ksar_Gharda%C3%AFa,_Algeria_2006.jpg?width=1280" width="1200" height="800" alt="Dry bed of the Oued M’Zab beside the ksar of Ghardaïa" loading="lazy"><figcaption class="cap">The dry oued, which flows only after storms. Wikimedia Commons</figcaption></figure></div>
+  </div></div>
+</section>
+<section class="slide s-theme" data-slide id="social" aria-label="07 Organisation sociale — Social organisation">
+  <div class="fit"><div class="theme">
+    <div class="tx">
+      <p class="meta label"><span>07 / 08</span><span>Social organisation</span></p>
+      <h2 class="rv" data-words lang="fr">Organisation sociale</h2>
+      <p class="lead rv" data-lines>Faith and mutual aid draw the plan: mosque on top, market at the gate, water shared.</p>
+      <p class="body small rv" data-lines>Religion organises each ksar: the great mosque dominates the town and Quranic schools are woven into the neighbourhoods. Shared goods are governed collectively: a flood commission (oumanas) watches the oued, a traditional system (El-Orf) governs building, and volunteers (touiza) help raise houses. The market square hosts trade and auctions, and weaving, rugs, basketry and metalwork sustain a craft economy.</p>
+      <ul class="facts small rv"><li>Collective places (mosque, market square, cemetery) lie apart from private houses</li><li>Water shares, flood alerts and building rules are managed by community bodies</li><li>National Day of Rugs every March</li></ul>
+    </div>
+    <div class="vis"><figure class="ph bl rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/20161130_110407The_Old_Souk.jpg?width=1280" width="1200" height="800" alt="The old souk of Ghardaïa" loading="lazy"><figcaption class="cap">The old souk. Wikimedia Commons</figcaption></figure><figure class="ph bl rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Mosque_of_Gharda%C3%AFa_01.jpg?width=1280" width="1400" height="933" alt="The Grand Mosque of Ghardaïa" loading="lazy"><figcaption class="cap">Grand Mosque of Ghardaïa. Wikimedia Commons</figcaption></figure></div>
+  </div></div>
+</section>
+<section class="slide s-statement" data-slide aria-label="Climate adaptation">
+  <div class="fit">
+  <div class="statement">
+    <h2 class="rv" data-words>Built with the desert, not against it</h2>
+  </div>
+  </div>
+</section>
+<section class="slide s-theme" data-slide id="adaptation" aria-label="08 Adaptation environnementale — Environmental adaptation">
+  <div class="fit"><div class="theme">
+    <div class="tx">
+      <p class="meta label"><span>08 / 08</span><span>Environmental adaptation</span></p>
+      <h2 class="rv" data-words lang="fr">Adaptation environnementale</h2>
+      <p class="lead rv" data-lines>One logic runs through every layer: compact form, shade, mass, shared water and a palm grove at hand.</p>
+      <p class="body small rv" data-lines>Dense plans expose little wall to the sun, lanes stay shaded, thick stone-and-clay walls slow the heat and roof openings ventilate. Dams and wells conserve scarce water, which sustains the palms that shade the summer houses. Today the system is under strain: new building reaches wadi beds and palm groves, high-rate pumping is drying the water tables, and dams and seguias are neglected. The lessons for sustainable architecture: compact form, shade and mass before machines, and water treated as a recharged, shared resource.</p>
+      <ul class="facts small rv"><li>October 2008 flood: the worst in recent years, 43 deaths (Kasmi, 2024)</li><li>2007 safeguarding plan: rehabilitation of the traditional hydraulic network</li><li>Tafilelt, a new ksar since the 1990s, applies ksourian principles</li></ul>
+    </div>
+    <div class="vis"><figure class="ph bl rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vue_Ghardaia_Melika.jpg?width=1280" width="1200" height="800" alt="Melika ksar behind the new town of Ghardaïa, seen from Beni Isguen" loading="lazy"><figcaption class="cap">The new town reaches the foot of the ksour. Wikimedia Commons</figcaption></figure><figure class="ph bl rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tafilelt_vue.jpg?width=1280" width="1200" height="800" alt="View of the new ksar of Tafilelt" loading="lazy"><figcaption class="cap">Tafilelt, a new ksar. Wikimedia Commons</figcaption></figure></div>
+  </div></div>
+</section>
+<section class="slide s-quote" data-slide aria-label="Simone de Beauvoir on Ghardaïa">
+  <div class="fit">
+  <div class="quote">
+    <div>
+      <p class="big rv" data-lines>“…a Cubist painting beautifully constructed.”</p>
+    </div>
+    <p class="label">[Simone de Beauvoir on Ghardaïa, La Force des choses, 1963]</p>
+  </div>
+  </div>
+</section>
+<section class="slide s-foot" data-slide data-full aria-label="Conclusion: architecture of harmony">
+<footer class="foot">
+  <p class="big rv" data-lines>Ghardaïa shows a settlement shaped at once by its environment, faith and community: compact, shaded, shared and built to last.</p>
+  <div>
+    <div class="credits">
+      <p>Ghardaïa, the Architecture of Harmony. Sources: UNESCO World Heritage Centre (ref. 188), OPVM, NASA Earth Observatory, Wikimedia Commons; water-system details after A. Kasmi, Folia Orientalia 61 (2024), CC BY 4.0. ©<span data-year>2026</span></p>
+      <nav aria-label="Legal"><a href="https://whc.unesco.org/en/list/188" rel="noopener">UNESCO</a><a href="https://www.opvm.dz" rel="noopener">OPVM</a></nav>
+    </div>
+    <p class="giant" aria-hidden="true" data-giant><span>Ghardaïa</span></p>
+  </div>
+</footer>
+</section>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  $$("[data-year]").forEach(function (n) { n.textContent = new Date().getFullYear(); });
+  var slides = $$("[data-slide]");
+  var heroIdx = slides.indexOf($("#top"));
+  if (!still) root.classList.add("anim");
+
+  // Split paragraphs into lines and headings into words, for the reveal.
+  function splitLines(el) {
+    var text = el.dataset.text || (el.dataset.text = el.textContent.replace(/\s+/g, " ").trim());
+    el.textContent = "";
+    var words = text.split(" ").map(function (w) { var s = document.createElement("span"); s.textContent = w + " "; el.appendChild(s); return s; });
+    var lines = [], top = null;
+    words.forEach(function (s) { if (s.offsetTop !== top) { lines.push([]); top = s.offsetTop; } lines[lines.length - 1].push(s.textContent); });
+    el.textContent = "";
+    lines.forEach(function (l, i) {
+      var outer = document.createElement("span"), inner = document.createElement("span");
+      outer.className = "ln"; inner.textContent = l.join("").trim(); inner.style.setProperty("--i", i);
+      outer.appendChild(inner); el.appendChild(outer); el.appendChild(document.createTextNode(" "));
+    });
+  }
+  function splitWords(el) {
+    var text = el.textContent.replace(/\s+/g, " ").trim();
+    el.textContent = "";
+    text.split(" ").forEach(function (w, i) {
+      var outer = document.createElement("span"), inner = document.createElement("span");
+      outer.className = "wd"; inner.textContent = w; inner.style.setProperty("--i", i);
+      outer.appendChild(inner); el.appendChild(outer); el.appendChild(document.createTextNode(" "));
+    });
+  }
+  var lineEls = $$("[data-lines]");
+  function relayout() { lineEls.forEach(splitLines); fitAll(); }
+  if (!still) {
+    $$("[data-words]").forEach(splitWords);
+    relayout();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+    var lastW = innerWidth, rt;
+    addEventListener("resize", function () {
+      if (innerWidth === lastW) return;
+      lastW = innerWidth; clearTimeout(rt); rt = setTimeout(relayout, 150);
+    });
+  }
+
+  // Hero: the name slides apart and the nav rises as the first slide is left (the original scroll effect, now tweened).
+  var w1 = $("[data-w1]"), w2 = $("[data-w2]"), hnav = $("[data-hnav]"), stageImg = $(".stage > img");
+  var giant = $("[data-giant]"), menuBtn = $("[data-menu-open]");
+  var heroP = 0, heroRaf = 0, giantRaf = 0;
+  function heroFrame(p) {
+    w1.style.transform = "translate3d(" + (-p * 62) + "vw,0,0)";
+    w2.style.transform = "translate3d(" + (p * 62) + "vw,0,0)";
+    hnav.style.transform = "translate3d(0," + (-p * .92 * innerHeight) + "px,0)";
+    stageImg.style.setProperty("--zoom", (1.06 - p * .06).toFixed(4));
+    heroP = p;
+  }
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function tween(from, to, ms, apply, setRaf) {
+    var t0 = performance.now();
+    (function step(now) {
+      var t = Math.min(1, (now - t0) / ms);
+      apply(from + (to - from) * ease(t));
+      if (t < 1) setRaf(requestAnimationFrame(step));
+    })(t0);
+  }
+  function setHero(to) {
+    cancelAnimationFrame(heroRaf);
+    if (still) { heroFrame(to); return; }
+    tween(heroP, to, 1200, heroFrame, function (id) { heroRaf = id; });
+  }
+  function setGiant(to) {
+    cancelAnimationFrame(giantRaf);
+    var cur = parseFloat(giant.style.getPropertyValue("--gy")) || 100;
+    if (still) { giant.style.setProperty("--gy", "50%"); return; }
+    tween(cur, to, to < cur ? 2600 : 300, function (v) { giant.style.setProperty("--gy", v.toFixed(1) + "%"); }, function (id) { giantRaf = id; });
+  }
+
+  // The footer name fills the width exactly.
+  function fitGiant() {
+    var span = giant.firstElementChild;
+    giant.style.fontSize = "";
+    var size = parseFloat(getComputedStyle(giant).fontSize), w = span.getBoundingClientRect().width;
+    if (w) giant.style.fontSize = (size * giant.clientWidth / w).toFixed(2) + "px";
+  }
+
+  // Each slide is scaled down, never cropped, when its content is taller than the screen.
+  function fitAll() {
+    slides.forEach(function (s) {
+      var f = $(".fit", s);
+      if (!f) return;
+      f.style.transform = "none";
+      var cs = getComputedStyle(s);
+      var avail = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      var k = Math.min(1, avail / f.offsetHeight);
+      f.style.transform = k < 1 ? "scale(" + k.toFixed(4) + ")" : "";
+    });
+  }
+
+  // Slideshow
+  var cur = -1, timers = new Map(), total = slides.length;
+  var prevBtn = $("[data-prev]"), nextBtn = $("[data-next]"), curEl = $("[data-cur]"), bar = $("[data-bar]"), live = $("[data-live]");
+  $("[data-total]").textContent = String(total).padStart(2, "0");
+  function later(slide, fn, ms) {
+    var list = timers.get(slide) || [];
+    list.push(setTimeout(fn, ms)); timers.set(slide, list);
+  }
+  function clearTimers(slide) { (timers.get(slide) || []).forEach(clearTimeout); timers.set(slide, []); }
+  function reveal(slide) {
+    clearTimers(slide);
+    $$(".rv", slide).forEach(function (el, k) { later(slide, function () { el.classList.add("in"); }, 350 + k * 150); });
+  }
+  function reset(slide) {
+    clearTimers(slide);
+    later(slide, function () {
+      if (!slide.classList.contains("active")) $$(".rv.in", slide).forEach(function (el) { el.classList.remove("in"); });
+      slide.classList.remove("out");
+    }, 1250);
+  }
+  function go(n, instant) {
+    n = Math.max(0, Math.min(total - 1, n));
+    if (n === cur) return;
+    var dir = n > cur ? 1 : -1, to = slides[n], from = cur >= 0 ? slides[cur] : null;
+    clearTimers(to);
+    to.style.transition = "none";
+    to.classList.remove("out");
+    to.style.setProperty("--in", (instant ? 0 : dir * 5) + "vw");
+    void to.offsetWidth;
+    to.style.transition = "";
+    if (from) {
+      from.style.setProperty("--out", (-dir * 5) + "vw");
+      from.classList.remove("active"); from.classList.add("out");
+      from.setAttribute("inert", ""); from.setAttribute("aria-hidden", "true");
+      reset(from);
+    }
+    to.classList.add("active"); to.removeAttribute("inert"); to.setAttribute("aria-hidden", "false");
+    reveal(to);
+    slides.forEach(function (s, i) { if (s !== to && s !== from) { s.setAttribute("inert", ""); s.setAttribute("aria-hidden", "true"); } });
+    var last = cur; cur = n;
+    if (n <= heroIdx) setHero(0); else if (heroP < 1) setHero(1);
+    if (n === total - 1) setGiant(20); else if (last === total - 1) setTimeout(function () { setGiant(100); }, 1200);
+    curEl.textContent = String(n + 1).padStart(2, "0");
+    bar.style.width = (total > 1 ? n / (total - 1) * 100 : 100) + "%";
+    prevBtn.disabled = n === 0; nextBtn.disabled = n === total - 1;
+    menuBtn.classList.toggle("on", n > 0);
+    live.textContent = "Slide " + (n + 1) + " of " + total + ": " + (to.getAttribute("aria-label") || "");
+    if (history.replaceState) history.replaceState(null, "", "#" + (n + 1));
+  }
+  function next() { go(cur + 1); }
+  function prev() { go(cur - 1); }
+  prevBtn.addEventListener("click", prev);
+  nextBtn.addEventListener("click", next);
+
+  // Keyboard
+  addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target, tag = t && t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || menu.open) return;
+    var k = e.key;
+    if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown" || (k === " " && tag !== "BUTTON")) { e.preventDefault(); next(); }
+    else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp") { e.preventDefault(); prev(); }
+    else if (k === "Home") { e.preventDefault(); go(0); }
+    else if (k === "End") { e.preventDefault(); go(total - 1); }
+  });
+
+  // Touch: swipe left or up for next, right or down for previous
+  var tx = 0, ty = 0, tOn = false;
+  var deck = $("#deck");
+  deck.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1 || e.target.closest("input, textarea, button, a")) { tOn = false; return; }
+    tOn = true; tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, { passive: true });
+  deck.addEventListener("touchend", function (e) {
+    if (!tOn) return; tOn = false;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    var ax = Math.abs(dx), ay = Math.abs(dy);
+    if (ax > 50 && ax > ay * 1.2) { dx < 0 ? next() : prev(); }
+    else if (ay > 70 && ay > ax * 1.2) { dy < 0 ? next() : prev(); }
+  }, { passive: true });
+
+  // Mouse wheel and trackpad (one slide per gesture)
+  var wheelLock = 0;
+  addEventListener("wheel", function (e) {
+    if (menu.open || e.target.closest("textarea")) return;
+    var now = Date.now(), d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (now < wheelLock || Math.abs(d) < 18) return;
+    wheelLock = now + 1100;
+    d > 0 ? next() : prev();
+  }, { passive: true });
+
+  // Links to sections (menu, hero nav, footer) jump to their slide
+  function slideFromId(id) {
+    if (!id) return -1;
+    for (var i = 0; i < slides.length; i++) if (slides[i].id === id) return i;
+    return -1;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var i = slideFromId(a.getAttribute("href").slice(1));
+    if (i < 0) return;
+    e.preventDefault(); go(i);
+  });
+
+  addEventListener("resize", function () { fitGiant(); fitAll(); heroFrame(heroP); });
+  fitGiant();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitGiant(); fitAll(); });
+  fitAll();
+  heroFrame(0);
+  giant.style.setProperty("--gy", "100%");
+  var h = decodeURIComponent(location.hash.slice(1)), start = 0;
+  if (/^\d+$/.test(h)) start = Math.max(0, Math.min(total - 1, parseInt(h, 10) - 1));
+  else if (slideFromId(h) >= 0) start = slideFromId(h);
+  slides.forEach(function (s) { s.setAttribute("inert", ""); s.setAttribute("aria-hidden", "true"); });
+  go(start, true);
+  if (start > heroIdx) heroFrame(1);
+
+  // Introduction: gentle pointer parallax on the opening photograph
+  var par = $("[data-par]");
+  if (par && !still && matchMedia("(hover: hover)").matches) {
+    addEventListener("pointermove", function (e) {
+      if (!par.closest(".slide").classList.contains("active")) return;
+      par.style.setProperty("--px", ((e.clientX / innerWidth - .5) * -24).toFixed(1) + "px");
+      par.style.setProperty("--py", ((e.clientY / innerHeight - .5) * -16).toFixed(1) + "px");
+    });
+  }
+
+  // Menu
+  var menu = $("#menu");
+  menuBtn.addEventListener("click", function () { menu.showModal(); });
+  $("[data-menu-close]").addEventListener("click", function () { menu.close(); });
+  $$("a", menu).forEach(function (a) { a.addEventListener("click", function () { menu.close(); }); });
+
+})();
+</script>
+</body>
+</html>
